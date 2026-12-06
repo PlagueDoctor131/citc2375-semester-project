@@ -1,0 +1,38 @@
+### Health
+GET http://localhost:3000/api/health
+
+### Get all items
+GET http://localhost:3000/api/items
+
+### Get one item
+GET http://localhost:3000/api/items/1
+
+### Create an item
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{
+  "name": "Test Music Item",
+  "artist": "Test Artist",
+  "genre": "Test Genre",
+  "category": "Test Category",
+  "images": ["/images/background_image_blur.png"],
+  "description": "Created through the REST API"
+}
+
+### Update an item
+PUT http://localhost:3000/api/items/7
+Content-Type: application/json
+
+{
+  "name": "Updated Music Item",
+  "artist": "Updated Artist",
+  "genre": "Updated Genre",
+  "category": "Updated Category",
+  "images": ["/images/background_image_blur.png"],
+  "description": "Updated through the REST API",
+  "favorite": false
+}
+
+### Delete an item
+DELETE http://localhost:3000/api/items/7

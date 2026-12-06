@@ -10,8 +10,6 @@ import './App.css';
 const categoryStorageKey = 'music-collection-category';
 const genreStorageKey = 'music-collection-genre';
 const bookmarkStorageKey = 'music-collection-bookmarks';
-const collectionStorageKey = 'music-collection-items';
-
 export default function App() {
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -42,19 +40,6 @@ export default function App() {
       .then((loadedItems) => {
         if (!isCurrent) return;
 
-        const saved = localStorage.getItem(collectionStorageKey);
-        if (saved) {
-          try {
-            const savedItems = JSON.parse(saved);
-            if (Array.isArray(savedItems)) {
-              setItems(savedItems);
-              return;
-            }
-          } catch (error) {
-            console.error('Could not restore the saved music collection.', error);
-          }
-        }
-
         setItems(loadedItems);
       })
       .catch((error) => {
@@ -63,15 +48,6 @@ export default function App() {
         setLoadError(
           error instanceof Error ? error.message : 'Unable to load music items.',
         );
-        const saved = localStorage.getItem(collectionStorageKey);
-        if (saved) {
-          try {
-            const savedItems = JSON.parse(saved);
-            if (Array.isArray(savedItems)) setItems(savedItems);
-          } catch (restoreError) {
-            console.error('Could not restore the saved music collection.', restoreError);
-          }
-        }
       })
       .finally(() => {
         if (isCurrent) setIsLoading(false);
@@ -85,11 +61,6 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(bookmarkStorageKey, JSON.stringify(favoriteIds));
   }, [favoriteIds]);
-
-  useEffect(() => {
-    if (isLoading) return;
-    localStorage.setItem(collectionStorageKey, JSON.stringify(items));
-  }, [items, isLoading]);
 
   function handleCategoryChange(event) {
     const category = event.target.value;

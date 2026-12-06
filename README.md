@@ -86,3 +86,86 @@ The project will organize music entries in a simple structured format for the co
 
 ## Checkpoint 12 progress
     Moved the six music collection seed items into client/public/data.json so Vite and the deployed site can serve them as static JSON. Added TypeScript support for the data-loading layer with a ProjectItem interface and an asynchronous loadItems function that fetches /data.json. The React app now loads the collection asynchronously, shows a loading message while the request is in progress, and displays an error message if loading fails. Saved collections in localStorage are still restored when available. Verified the JSON endpoint, TypeScript check, lint, and production build.
+
+# Project Description
+
+Music Collection and Suggestions is a React music catalog for browsing and adding song or album recommendations. It presents music entries with artist, genre, category, cover image, and description information.
+
+# Features
+
+- Browse music entries loaded asynchronously from the Express REST API.
+- Search by name or artist and filter by genre or category.
+- Add favorites and persist favorite selections with `localStorage`.
+- Navigate among Home, About, and Add Music views using React Router.
+- Submit a controlled Add Music form through `POST /api/items`.
+- Display loading and unsuccessful-request messages.
+
+# Technology
+
+- React and React Router
+- TypeScript
+- Vite
+- Node.js
+- Express
+- CORS
+- GitHub
+- Render
+
+# Local Setup
+
+## Backend
+
+```bash
+cd server
+npm install
+npm start
+```
+
+The API runs at `http://localhost:3000`.
+
+## Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+The frontend reads `VITE_API_URL` when it is set. Otherwise, it uses `http://localhost:3000`.
+
+# API Endpoints
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Returns `{"status":"ok"}`. |
+| `GET` | `/api/items` | Returns all music items. |
+| `GET` | `/api/items/:id` | Returns one item or `404` if it does not exist. |
+| `POST` | `/api/items` | Creates an item with a server-generated numeric ID and returns `201`. |
+| `PUT` | `/api/items/:id` | Updates an item while preserving its ID and returns `404` if missing. |
+| `DELETE` | `/api/items/:id` | Deletes an item and returns `404` if missing. |
+
+Reproducible GET, POST, PUT, and DELETE examples are in [server/api-tests.http](server/api-tests.http).
+
+# Deployment
+
+The React Static Site and Express Web Service are intended for deployment in one GitHub repository:
+
+- React root: `client`
+- Express root: `server`
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+- API start command: `npm start`
+
+Set the Render React environment variable to:
+
+```text
+VITE_API_URL=https://your-api-service.onrender.com
+```
+
+Do not include `/api/items` or a trailing slash. Vite requires the frontend to be rebuilt after this variable changes.
+
+The public URLs for the completed deployment will be recorded here after both Render services are created.
+
+# Known Limitation
+
+The Express API uses an in-memory array. Items created, updated, or deleted by API requests are lost when the server process restarts or is redeployed.

@@ -1,14 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-
-function escapeHtml(value) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
-}
+import { createItem } from '../api.ts';
 
 export default function AddItem({ onAddItem }) {
   const navigate = useNavigate();
@@ -18,23 +10,30 @@ export default function AddItem({ onAddItem }) {
   const [category, setCategory] = useState('');
   const [image, setImage] = useState('');
   const [description, setDescription] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const newItem = {
-      id: crypto.randomUUID(),
       name: name.trim(),
       artist: artist.trim(),
       genre: genre.trim(),
       category: category.trim(),
       images: [image.trim()],
-      description: escapeHtml(description.trim()),
-      favorite: false,
+      description: description.trim(),
     };
 
-    onAddItem((currentItems) => [...currentItems, newItem]);
-    navigate('/');
+    setSubmitError('');
+    try {
+      const createdItem = await createItem(newItem);
+      onAddItem((currentItems) => [...currentItems, createdItem]);
+      navigate('/');
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : 'Unable to add the item.',
+      );
+    }
   }
 
   return (
@@ -98,6 +97,7 @@ export default function AddItem({ onAddItem }) {
         />
 
         <button type="submit">Add Music</button>
+        {submitError && <p role="alert">{submitError}</p>}
       </form>
     </main>
   );
