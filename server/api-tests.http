@@ -1,14 +1,14 @@
 ### Health
-GET http://localhost:3000/api/health
+GET https://citc2375-ggraves-api.onrender.com/api/health
 
 ### Get all items
-GET http://localhost:3000/api/items
+GET https://citc2375-ggraves-api.onrender.com/api/items
 
 ### Get one item
-GET http://localhost:3000/api/items/1
+GET https://citc2375-ggraves-api.onrender.com/api/items/1
 
 ### Create an item
-POST http://localhost:3000/api/items
+POST https://citc2375-ggraves-api.onrender.com/api/items
 Content-Type: application/json
 
 {
@@ -21,7 +21,7 @@ Content-Type: application/json
 }
 
 ### Update an item
-PUT http://localhost:3000/api/items/7
+PUT https://citc2375-ggraves-api.onrender.com/api/items/7
 Content-Type: application/json
 
 {
@@ -35,4 +35,6 @@ Content-Type: application/json
 }
 
 ### Delete an item
-DELETE http://localhost:3000/api/items/7
+DELETE https://citc2375-ggraves-api.onrender.com/api/items/7
+
+
